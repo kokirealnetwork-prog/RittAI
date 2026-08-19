@@ -4,9 +4,9 @@ import { Logo } from "@/components/logo";
 import { PhoneShell } from "@/components/phone-shell";
 import { SolidCanvas } from "@/components/solid-canvas-dynamic";
 import { useSolids } from "@/components/solids-provider";
+import { startCameraSession } from "@/lib/camera-session";
 import { seedSolids } from "@/lib/demos";
 import { ChevronLeft, ChevronRight, ScanLine } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
@@ -25,6 +25,15 @@ export function HomeScreen() {
   function restoreSamples() {
     replaceAll(seedSolids());
     setIndex(0);
+  }
+
+  async function openScanner() {
+    try {
+      await startCameraSession();
+    } catch {
+      // Scan screen shows a fallback to start the camera or pick from the album.
+    }
+    router.push("/scan");
   }
 
   return (
@@ -108,13 +117,14 @@ export function HomeScreen() {
           )}
         </div>
 
-        <Link
-          href="/scan"
+        <button
+          type="button"
+          onClick={openScanner}
           className="mt-6 flex items-center justify-center gap-3 rounded-[22px] bg-white py-4 text-[16px] font-semibold text-[#2f8f86] shadow-[0_10px_28px_rgba(80,120,130,0.12)]"
         >
           <ScanLine className="h-5 w-5" />
           立体をスキャンする
-        </Link>
+        </button>
       </div>
     </PhoneShell>
   );

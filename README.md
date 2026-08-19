@@ -23,3 +23,5 @@ npm run dev
 写真からの読み取りには [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) が必要です。Vercel にデプロイすると OIDC で認証されます。ローカルでは `.env.local` に `AI_GATEWAY_API_KEY` を置いてください。
 
 写真なしでも、スキャン画面から立体の種類を選んで作れます。
+
+「立体をスキャンする」を押すとカメラが起動します。左下のアルバムから、保存済みの写真も選べます。
