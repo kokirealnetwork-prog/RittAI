@@ -112,13 +112,13 @@ export function CreatePointSheet({
 
   return (
     <div>
-      <h2 className="mb-4 text-[17px] font-bold text-[#4b5560]">点を作成</h2>
+      <h2 className="mb-4 text-[17px] font-bold text-[#1a4a44]">点を作成</h2>
       <label className="mb-4 block">
         <span className="sr-only">操作</span>
         <select
           value={kind}
           onChange={(e) => setKind(e.target.value as ConstructionKind)}
-          className="w-full appearance-none rounded-2xl border border-[#e4eaed] bg-white px-4 py-3 text-[15px] font-medium text-[#4b5560] shadow-sm"
+          className="w-full appearance-none rounded-2xl border border-[#9adfd0] bg-white px-4 py-3 text-[15px] font-medium text-[#1a4a44] shadow-sm"
         >
           {OPS.map((op) => (
             <option key={op.value} value={op.value}>
@@ -128,12 +128,12 @@ export function CreatePointSheet({
         </select>
       </label>
 
-      <p className="flex flex-wrap items-center gap-2 text-[15px] leading-8 text-[#4b5560]">
+      <p className="flex flex-wrap items-center gap-2 text-[15px] leading-8 text-[#1a4a44]">
         <span>線</span>
         <select
           value={edgeIndex}
           onChange={(e) => setEdgeIndex(Number(e.target.value))}
-          className="rounded-xl border border-[#e4eaed] bg-[#f7f9fa] px-3 py-1 font-semibold"
+          className="rounded-xl border border-[#9adfd0] bg-[#eefaf6] px-3 py-1 font-semibold"
         >
           {edgeOptions.map((ed, i) => (
             <option key={ed.label + i} value={i}>
@@ -148,29 +148,29 @@ export function CreatePointSheet({
               value={m}
               onChange={(e) => setM(e.target.value)}
               inputMode="decimal"
-              className="w-12 rounded-xl border border-[#e4eaed] bg-[#f7f9fa] px-2 py-1 text-center font-semibold"
+              className="w-12 rounded-xl border border-[#9adfd0] bg-[#eefaf6] px-2 py-1 text-center font-semibold"
             />
             <span>:</span>
             <input
               value={n}
               onChange={(e) => setN(e.target.value)}
               inputMode="decimal"
-              className="w-12 rounded-xl border border-[#e4eaed] bg-[#f7f9fa] px-2 py-1 text-center font-semibold"
+              className="w-12 rounded-xl border border-[#9adfd0] bg-[#eefaf6] px-2 py-1 text-center font-semibold"
             />
           </>
         )}
         <span>{ratioLabel}</span>
       </p>
 
-      {error ? <p className="mt-3 text-sm text-[#e25b5b]">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm text-[#ff5c6a]">{error}</p> : null}
 
-      <div className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[#3d4a5c] py-3 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(61,74,92,0.18)]">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#7b67f0]" />
+      <div className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[#00a894] py-3 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(0,168,148,0.28)]">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#c4b5ff]" />
         <span>点</span>
         <input
           value={label}
           onChange={(e) => setLabel(e.target.value)}
-          className="w-10 rounded-md bg-white px-1 py-1 text-center font-bold text-[#3d4a5c]"
+          className="w-10 rounded-md bg-white px-1 py-1 text-center font-bold text-[#00a894]"
           aria-label="点の名前"
         />
         <button type="button" onClick={create} className="pl-1">

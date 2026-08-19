@@ -15,7 +15,7 @@ export default function SolidPage() {
   if (!hydrated) {
     return (
       <PhoneShell>
-        <div className="flex min-h-dvh items-center justify-center text-sm text-[#8a949c]">
+        <div className="flex min-h-dvh items-center justify-center text-sm text-[#4f8a82]">
           読み込み中…
         </div>
       </PhoneShell>
@@ -26,10 +26,10 @@ export default function SolidPage() {
     return (
       <PhoneShell>
         <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6">
-          <p className="text-[#5b6570]">この立体は見つかりません</p>
+          <p className="text-[#1a4a44]">この立体は見つかりません</p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#2f8f86] shadow-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#00a894] shadow-sm"
           >
             <ArrowLeft className="h-4 w-4" />
             ホームへ戻る

@@ -23,13 +23,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#eef3f4",
+  themeColor: "#e7f7f2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className={`${rounded.variable} h-full antialiased`}>
-      <body className="min-h-full font-sans text-[#4b5560]">
+      <body className="min-h-full font-sans text-[#1a4a44]">
         <SolidsProvider>{children}</SolidsProvider>
       </body>
     </html>

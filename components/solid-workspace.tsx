@@ -27,12 +27,12 @@ function MiniSolidIcon() {
     <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
       <path
         d="M6 21 18 27l12-6V11L18 5 6 11v10z"
-        fill="#9ee0d1"
-        fillOpacity="0.7"
-        stroke="#5fb9a8"
+        fill="#5af5d4"
+        fillOpacity="0.9"
+        stroke="#00c9a8"
         strokeWidth="1.2"
       />
-      <path d="M6 11 18 17l12-6M18 17v10" stroke="#5fb9a8" strokeWidth="1.2" fill="none" />
+      <path d="M6 11 18 17l12-6M18 17v10" stroke="#00c9a8" strokeWidth="1.2" fill="none" />
     </svg>
   );
 }
@@ -42,15 +42,15 @@ function MiniSectionIcon() {
     <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
       <path
         d="M6 21 18 27l12-6V11L18 5 6 11v10z"
-        fill="#9ee0d1"
-        fillOpacity="0.35"
-        stroke="#5fb9a8"
+        fill="#5af5d4"
+        fillOpacity="0.45"
+        stroke="#00c9a8"
         strokeWidth="1.2"
       />
-      <path d="M10 18 18 8l10 12H10z" fill="url(#mh)" stroke="#4f8f82" strokeWidth="1" />
+      <path d="M10 18 18 8l10 12H10z" fill="url(#mh)" stroke="#00c9a8" strokeWidth="1" />
       <defs>
         <pattern id="mh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="4" stroke="#7eb8aa" strokeWidth="1.4" />
+          <line x1="0" y1="0" x2="0" y2="4" stroke="#2ef0c8" strokeWidth="1.4" />
         </pattern>
       </defs>
     </svg>
@@ -118,7 +118,7 @@ export function SolidWorkspace({ initial }: { initial: SolidDocument }) {
   } else if (sheet === "add") {
     panel = (
       <div>
-        <h2 className="mb-4 text-[17px] font-bold text-[#4b5560]">追加する</h2>
+        <h2 className="mb-4 text-[17px] font-bold text-[#1a4a44]">追加する</h2>
         <div className="space-y-2">
           {[
             ["point", "点を作成"],
@@ -129,7 +129,7 @@ export function SolidWorkspace({ initial }: { initial: SolidDocument }) {
               key={id}
               type="button"
               onClick={() => setSheet(id as Sheet)}
-              className="w-full rounded-2xl bg-[#f4f7f8] px-4 py-3 text-left text-[15px] font-medium text-[#4b5560]"
+              className="w-full rounded-2xl bg-[#eefaf6] px-4 py-3 text-left text-[15px] font-medium text-[#1a4a44]"
             >
               {label}
             </button>
@@ -174,17 +174,17 @@ export function SolidWorkspace({ initial }: { initial: SolidDocument }) {
         <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center px-4 py-4">
           <Link
             href="/"
-            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-[#4b5560] shadow-sm backdrop-blur"
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-[#1a4a44] shadow-sm backdrop-blur"
             aria-label="戻る"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <h1 className="pointer-events-none absolute inset-x-0 text-center text-[17px] font-bold text-[#4b5560]">
+          <h1 className="pointer-events-none absolute inset-x-0 text-center text-[17px] font-bold text-[#1a4a44]">
             {doc.title}
           </h1>
         </header>
 
-        <div className="relative h-[48dvh] min-h-[280px] bg-[#eef3f4]">
+        <div className="relative h-[48dvh] min-h-[280px] bg-[#e7f7f2]">
           {view === "section" && activePlane ? (
             <CrossSectionView doc={doc} planePoints={activePlane.points} />
           ) : (
@@ -196,7 +196,7 @@ export function SolidWorkspace({ initial }: { initial: SolidDocument }) {
               <button
                 type="button"
                 onClick={() => setSheet("plane")}
-                className="rounded-full border border-[#cfd8dc] bg-white/90 px-5 py-2 text-sm font-medium text-[#5b6570]"
+                className="rounded-full border border-[#9adfd0] bg-white/90 px-5 py-2 text-sm font-medium text-[#007a6e]"
               >
                 断面を選択する
               </button>
@@ -209,7 +209,7 @@ export function SolidWorkspace({ initial }: { initial: SolidDocument }) {
             className="absolute bottom-4 right-4 flex flex-col items-center rounded-2xl bg-white/90 px-3 py-2 shadow-sm"
           >
             {view === "solid" ? <MiniSectionIcon /> : <MiniSolidIcon />}
-            <span className="mt-1 text-[11px] font-medium text-[#5b6570]">
+            <span className="mt-1 text-[11px] font-medium text-[#007a6e]">
               {view === "solid" ? "断面" : "立体"}
             </span>
           </button>
@@ -220,12 +220,12 @@ export function SolidWorkspace({ initial }: { initial: SolidDocument }) {
             <button
               type="button"
               onClick={() => setSheet("list")}
-              className="mb-3 self-start text-sm text-[#7b8790]"
+              className="mb-3 self-start text-sm text-[#4f8a82]"
             >
               ← ジオメトリに戻る
             </button>
           ) : (
-            <p className="mb-3 text-xs font-medium tracking-wide text-[#9aa4ad]">
+            <p className="mb-3 text-xs font-medium tracking-wide text-[#4f8a82]">
               {KIND_LABEL[doc.kind]}
               {notice ? ` ・ ${notice}` : ""}
             </p>
@@ -235,7 +235,7 @@ export function SolidWorkspace({ initial }: { initial: SolidDocument }) {
             <button
               type="button"
               onClick={() => setSheet("prompt")}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#b7f0dc] py-4 text-[15px] font-bold text-[#2f6f66] shadow-[0_8px_18px_rgba(120,200,180,0.25)]"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#6cf3c9] py-4 text-[15px] font-bold text-[#007a6e] shadow-[0_8px_18px_rgba(0,168,148,0.28)]"
             >
               AIプロンプトで作成
               <Sparkles className="h-4 w-4" />

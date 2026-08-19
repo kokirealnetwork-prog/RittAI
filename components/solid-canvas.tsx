@@ -4,6 +4,7 @@ import { Html, Line, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useMemo } from "react";
 import { DoubleSide, Float32BufferAttribute, BufferGeometry } from "three";
+import { palette } from "@/lib/palette";
 import { sectionPolygon } from "@/lib/cross-section";
 import { resolveSolid } from "@/lib/resolve-solid";
 import type { GeometryItem, SolidDocument, Vec3 } from "@/lib/types";
@@ -40,12 +41,13 @@ function PolyhedronMesh({
   return (
     <mesh geometry={geometry}>
       <meshPhysicalMaterial
-        color="#8fd9c8"
+        color={palette.solid}
+        emissive={palette.emissive}
+        emissiveIntensity={0.32}
         transparent
-        opacity={0.34}
-        roughness={0.22}
-        metalness={0.04}
-        thickness={0.5}
+        opacity={0.5}
+        roughness={0.16}
+        metalness={0.02}
         side={DoubleSide}
         depthWrite={false}
       />
@@ -73,9 +75,9 @@ function SectionMesh({ points }: { points: Vec3[] }) {
   return (
     <mesh geometry={geometry}>
       <meshBasicMaterial
-        color="#9aa7b2"
+        color={palette.section}
         transparent
-        opacity={0.48}
+        opacity={0.55}
         side={DoubleSide}
         depthWrite={false}
       />
@@ -104,7 +106,7 @@ function Labels({
             distanceFactor={9}
             style={{ pointerEvents: "none" }}
           >
-            <span className="select-none text-[15px] font-bold text-[#4a5560] drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]">
+            <span className="select-none text-[15px] font-extrabold text-[#1a4a44] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
               {name}
             </span>
           </Html>
@@ -163,10 +165,11 @@ export function SolidScene({
 
   return (
     <>
-      <color attach="background" args={["#eef3f4"]} />
-      <ambientLight intensity={0.95} />
-      <hemisphereLight args={["#ffffff", "#c5d5d8", 0.55]} />
-      <directionalLight position={[6, 8, 4]} intensity={0.85} />
+      <color attach="background" args={[palette.canvas]} />
+      <ambientLight intensity={1.15} />
+      <hemisphereLight args={[palette.sky, palette.ground, 0.85]} />
+      <directionalLight position={[6, 8, 4]} intensity={1.15} color="#ffffff" />
+      <directionalLight position={[-4, 2, -3]} intensity={0.45} color={palette.solid} />
       <group>
         <PolyhedronMesh vertices={resolved.vertices} faces={resolved.faces} />
         {resolved.edges.map(([a, b]) => {
@@ -177,8 +180,8 @@ export function SolidScene({
             <Line
               key={`${a}-${b}`}
               points={[toTuple(va), toTuple(vb)]}
-              color="#5aa394"
-              lineWidth={1.6}
+              color={palette.solidEdge}
+              lineWidth={2.15}
             />
           );
         })}
@@ -190,8 +193,8 @@ export function SolidScene({
             <Line
               key={seg.id}
               points={[toTuple(va), toTuple(vb)]}
-              color="#e25b5b"
-              lineWidth={3.2}
+              color={palette.segment}
+              lineWidth={3.4}
             />
           );
         })}
@@ -204,7 +207,11 @@ export function SolidScene({
           return (
             <mesh key={pt.id} position={toTuple(v)}>
               <sphereGeometry args={[0.08, 18, 18]} />
-              <meshStandardMaterial color="#7b67f0" />
+              <meshStandardMaterial
+                color={palette.point}
+                emissive={palette.point}
+                emissiveIntensity={0.35}
+              />
             </mesh>
           );
         })}

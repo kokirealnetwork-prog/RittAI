@@ -5,14 +5,14 @@ import { Eye, EyeOff, Minus, Plus } from "lucide-react";
 
 function ItemIcon({ item }: { item: GeometryItem }) {
   if (item.type === "point") {
-    return <span className="h-3 w-3 rounded-full bg-[#7b67f0]" />;
+    return <span className="h-3 w-3 rounded-full bg-[#8b6cff]" />;
   }
   if (item.type === "segment") {
     return (
       <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true">
-        <circle cx="3" cy="5" r="2" fill="#e25b5b" />
-        <path d="M5 5h8" stroke="#e25b5b" strokeWidth="2" />
-        <circle cx="15" cy="5" r="2" fill="#e25b5b" />
+        <circle cx="3" cy="5" r="2" fill="#ff5c6a" />
+        <path d="M5 5h8" stroke="#ff5c6a" strokeWidth="2" />
+        <circle cx="15" cy="5" r="2" fill="#ff5c6a" />
       </svg>
     );
   }
@@ -20,8 +20,8 @@ function ItemIcon({ item }: { item: GeometryItem }) {
     <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
       <path
         d="M2 9.5 5 2.5h8L11 9.5H2Z"
-        fill="#c5cdd3"
-        stroke="#9aa4ad"
+        fill="#9adfd0"
+        stroke="#00a894"
         strokeWidth="1"
       />
     </svg>
@@ -53,11 +53,11 @@ export function GeometryList({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between px-1">
-        <h2 className="text-[17px] font-bold text-[#4b5560]">ジオメトリ</h2>
+        <h2 className="text-[17px] font-bold text-[#1a4a44]">ジオメトリ</h2>
         <button
           type="button"
           onClick={onAdd}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[#7b8790] hover:bg-[#f3f6f7]"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[#00a894] hover:bg-[#e7f7f2]"
           aria-label="ジオメトリを追加"
         >
           <Plus className="h-5 w-5" />
@@ -65,23 +65,23 @@ export function GeometryList({
       </div>
       <div className="space-y-2">
         {items.length === 0 ? (
-          <p className="rounded-2xl bg-[#f6f8f9] px-4 py-5 text-center text-sm text-[#8a949c]">
+          <p className="rounded-2xl bg-[#eefaf6] px-4 py-5 text-center text-sm text-[#4f8a82]">
             まだ点がありません。＋から追加できます
           </p>
         ) : (
           items.map((item) => (
             <div
               key={item.id}
-              className="flex items-center gap-3 rounded-2xl bg-[#f4f7f8] px-4 py-3"
+              className="flex items-center gap-3 rounded-2xl bg-[#eefaf6] px-4 py-3"
             >
               <ItemIcon item={item} />
-              <span className="flex-1 text-[15px] font-medium text-[#4b5560]">
+              <span className="flex-1 text-[15px] font-medium text-[#1a4a44]">
                 {itemTitle(item, midpoints)}
               </span>
               <button
                 type="button"
                 onClick={() => onToggle(item.id)}
-                className="text-[#9aa4ad] hover:text-[#5b6570]"
+                className="text-[#7aa8a1] hover:text-[#1a4a44]"
                 aria-label={item.visible ? "非表示" : "表示"}
               >
                 {item.visible ? (
@@ -93,7 +93,7 @@ export function GeometryList({
               <button
                 type="button"
                 onClick={() => onRemove(item.id)}
-                className="text-[#c5cdd3] hover:text-[#e25b5b]"
+                className="text-[#9adfd0] hover:text-[#ff5c6a]"
                 aria-label="削除"
               >
                 <Minus className="h-5 w-5" />

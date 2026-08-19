@@ -18,12 +18,12 @@ export function CreateSegmentSheet({
 
   return (
     <div>
-      <h2 className="mb-4 text-[17px] font-bold text-[#4b5560]">線分を作成</h2>
-      <div className="flex items-center gap-3 text-[15px] text-[#4b5560]">
+      <h2 className="mb-4 text-[17px] font-bold text-[#1a4a44]">線分を作成</h2>
+      <div className="flex items-center gap-3 text-[15px] text-[#1a4a44]">
         <select
           value={a}
           onChange={(e) => setA(e.target.value)}
-          className="flex-1 rounded-2xl border border-[#e4eaed] bg-[#f7f9fa] px-3 py-3 font-semibold"
+          className="flex-1 rounded-2xl border border-[#9adfd0] bg-[#eefaf6] px-3 py-3 font-semibold"
         >
           {names.map((n) => (
             <option key={n}>{n}</option>
@@ -33,7 +33,7 @@ export function CreateSegmentSheet({
         <select
           value={b}
           onChange={(e) => setB(e.target.value)}
-          className="flex-1 rounded-2xl border border-[#e4eaed] bg-[#f7f9fa] px-3 py-3 font-semibold"
+          className="flex-1 rounded-2xl border border-[#9adfd0] bg-[#eefaf6] px-3 py-3 font-semibold"
         >
           {names.map((n) => (
             <option key={n}>{n}</option>
@@ -59,7 +59,7 @@ export function CreateSegmentSheet({
             ],
           });
         }}
-        className="mt-8 w-full rounded-full bg-[#3d4a5c] py-4 text-[15px] font-semibold text-white"
+        className="mt-8 w-full rounded-full bg-[#00a894] py-4 text-[15px] font-semibold text-white"
       >
         線分 {a}
         {b} を作成する
@@ -82,13 +82,13 @@ export function CreatePlaneSheet({
 
   return (
     <div>
-      <h2 className="mb-4 text-[17px] font-bold text-[#4b5560]">面（断面）を作成</h2>
-      <p className="mb-3 text-sm text-[#7b8790]">3点を通る平面で立体を切ります</p>
+      <h2 className="mb-4 text-[17px] font-bold text-[#1a4a44]">面（断面）を作成</h2>
+      <p className="mb-3 text-sm text-[#4f8a82]">3点を通る平面で立体を切ります</p>
       <div className="grid grid-cols-3 gap-2">
         <select
           value={p1}
           onChange={(e) => setP1(e.target.value)}
-          className="rounded-2xl border border-[#e4eaed] bg-[#f7f9fa] px-2 py-3 text-center font-semibold"
+          className="rounded-2xl border border-[#9adfd0] bg-[#eefaf6] px-2 py-3 text-center font-semibold"
         >
           {names.map((n) => (
             <option key={n}>{n}</option>
@@ -97,7 +97,7 @@ export function CreatePlaneSheet({
         <select
           value={p2}
           onChange={(e) => setP2(e.target.value)}
-          className="rounded-2xl border border-[#e4eaed] bg-[#f7f9fa] px-2 py-3 text-center font-semibold"
+          className="rounded-2xl border border-[#9adfd0] bg-[#eefaf6] px-2 py-3 text-center font-semibold"
         >
           {names.map((n) => (
             <option key={n}>{n}</option>
@@ -106,7 +106,7 @@ export function CreatePlaneSheet({
         <select
           value={p3}
           onChange={(e) => setP3(e.target.value)}
-          className="rounded-2xl border border-[#e4eaed] bg-[#f7f9fa] px-2 py-3 text-center font-semibold"
+          className="rounded-2xl border border-[#9adfd0] bg-[#eefaf6] px-2 py-3 text-center font-semibold"
         >
           {names.map((n) => (
             <option key={n}>{n}</option>
@@ -131,7 +131,7 @@ export function CreatePlaneSheet({
             ],
           });
         }}
-        className="mt-8 w-full rounded-full bg-[#3d4a5c] py-4 text-[15px] font-semibold text-white"
+        className="mt-8 w-full rounded-full bg-[#00a894] py-4 text-[15px] font-semibold text-white"
       >
         面 {p1}
         {p2}

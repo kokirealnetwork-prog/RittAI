@@ -1,13 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eef3f4;
-  --foreground: #4b5560;
+  --background: #e7f7f2;
+  --foreground: #1a4a44;
+  --mint: #2ef0c8;
+  --mint-soft: #7cffe0;
+  --mint-btn: #6cf3c9;
+  --teal: #00a894;
+  --teal-deep: #007a6e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-mint-btn: var(--mint-btn);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
   --font-sans: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans",
     sans-serif;
 }

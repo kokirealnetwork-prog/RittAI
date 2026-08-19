@@ -186,7 +186,7 @@ export function ScanScreen() {
                 type="button"
                 onClick={startLiveCamera}
                 disabled={starting}
-                className="rounded-full bg-[#7ed9c3] px-6 py-3 text-sm font-bold text-[#1f4f49] disabled:opacity-60"
+                className="rounded-full bg-[#2ef0c8] px-6 py-3 text-sm font-bold text-[#007a6e] disabled:opacity-60"
               >
                 {starting ? "起動しています…" : "カメラを起動する"}
               </button>
@@ -212,8 +212,8 @@ export function ScanScreen() {
 
           {busy ? (
             <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/55">
-              <div className="mb-3 h-10 w-10 animate-spin rounded-full border-4 border-[#b7f0dc] border-t-[#2f8f86]" />
-              <p className="text-sm font-medium text-[#b7f0dc]">立体を読み取っています…</p>
+              <div className="mb-3 h-10 w-10 animate-spin rounded-full border-4 border-[#6cf3c9] border-t-[#2ef0c8]" />
+              <p className="text-sm font-medium text-[#6cf3c9]">立体を読み取っています…</p>
             </div>
           ) : null}
         </div>
@@ -239,7 +239,7 @@ export function ScanScreen() {
                 type="button"
                 onClick={analyze}
                 disabled={busy}
-                className="flex-[1.4] rounded-full bg-[#7ed9c3] py-4 text-[15px] font-bold text-[#1f4f49] disabled:opacity-50"
+                className="flex-[1.4] rounded-full bg-[#2ef0c8] py-4 text-[15px] font-bold text-[#007a6e] disabled:opacity-50"
               >
                 この写真から立体をつくる
               </button>

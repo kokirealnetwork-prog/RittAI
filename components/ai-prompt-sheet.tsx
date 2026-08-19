@@ -54,8 +54,8 @@ export function AiPromptSheet({
 
   return (
     <div>
-      <h2 className="mb-3 text-[17px] font-bold text-[#4b5560]">AIプロンプトで作成</h2>
-      <p className="mb-3 text-sm leading-6 text-[#7b8790]">
+      <h2 className="mb-3 text-[17px] font-bold text-[#1a4a44]">AIプロンプトで作成</h2>
+      <p className="mb-3 text-sm leading-6 text-[#4f8a82]">
         例: CGの中点をMとして、平面MBDで切って
       </p>
       <textarea
@@ -63,14 +63,14 @@ export function AiPromptSheet({
         onChange={(e) => setPrompt(e.target.value)}
         rows={4}
         placeholder="問題文や追加したい点を書いてください"
-        className="w-full resize-none rounded-2xl border border-[#e4eaed] bg-[#f7f9fa] px-4 py-3 text-[15px] text-[#4b5560] outline-none focus:border-[#7ed9c3]"
+        className="w-full resize-none rounded-2xl border border-[#9adfd0] bg-[#eefaf6] px-4 py-3 text-[15px] text-[#1a4a44] outline-none focus:border-[#2ef0c8]"
       />
-      {error ? <p className="mt-2 text-sm text-[#e25b5b]">{error}</p> : null}
+      {error ? <p className="mt-2 text-sm text-[#ff5c6a]">{error}</p> : null}
       <button
         type="button"
         onClick={submit}
         disabled={busy}
-        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#b7f0dc] py-4 text-[15px] font-bold text-[#2f6f66] disabled:opacity-60"
+        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#6cf3c9] py-4 text-[15px] font-bold text-[#007a6e] disabled:opacity-60"
       >
         <Sparkles className="h-4 w-4" />
         {busy ? "作成しています…" : "この内容で立体を更新する"}

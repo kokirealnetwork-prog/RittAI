@@ -53,7 +53,7 @@ export function CrossSectionView({
 
   if (!drawing) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-[#7b8790]">
+      <div className="flex h-full items-center justify-center text-sm text-[#4f8a82]">
         この3点では断面を作れません
       </div>
     );
@@ -75,19 +75,19 @@ export function CrossSectionView({
             patternUnits="userSpaceOnUse"
             patternTransform="rotate(45)"
           >
-            <line x1="0" y1="0" x2="0" y2="8" stroke="#7eb8aa" strokeWidth="2" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#2ef0c8" strokeWidth="2" />
           </pattern>
         </defs>
         <path
           d={drawing.d}
           fill="url(#hatch)"
-          stroke="#4f8f82"
+          stroke="#00a894"
           strokeWidth="2.4"
           strokeLinejoin="round"
         />
         {drawing.mapped.map((p, i) => (
           <g key={`${p.label}-${i}`}>
-            <circle cx={p.x} cy={p.y} r="4" fill="#7b67f0" />
+            <circle cx={p.x} cy={p.y} r="4" fill="#8b6cff" />
             {p.label ? (
               <text
                 x={p.x}
@@ -95,7 +95,7 @@ export function CrossSectionView({
                 textAnchor="middle"
                 fontSize="14"
                 fontWeight="700"
-                fill="#4a5560"
+                fill="#1a4a44"
               >
                 {p.label}
               </text>

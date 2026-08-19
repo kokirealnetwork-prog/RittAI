@@ -7,7 +7,7 @@ export const SolidCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full items-center justify-center text-sm text-[#8a949c]">
+      <div className="flex h-full items-center justify-center text-sm text-[#4f8a82]">
         立体を読み込み中…
       </div>
     ),

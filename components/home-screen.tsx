@@ -43,14 +43,14 @@ export function HomeScreen() {
 
         <div className="relative flex flex-1 flex-col items-center justify-center">
           {!hydrated ? (
-            <p className="text-sm text-[#8a949c]">読み込み中…</p>
+            <p className="text-sm text-[#4f8a82]">読み込み中…</p>
           ) : solids.length === 0 ? (
             <div className="text-center">
-              <p className="mb-4 text-[#5b6570]">まだ立体がありません</p>
+              <p className="mb-4 text-[#1a4a44]">まだ立体がありません</p>
               <button
                 type="button"
                 onClick={restoreSamples}
-                className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#2f8f86] shadow-sm"
+                className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#00a894] shadow-sm"
               >
                 サンプルを見る
               </button>
@@ -61,7 +61,7 @@ export function HomeScreen() {
                 <button
                   type="button"
                   onClick={() => shift(-1)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center text-[#c5cdd3]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center text-[#9adfd0]"
                   aria-label="前の立体"
                 >
                   <ChevronLeft className="h-8 w-8" />
@@ -91,13 +91,13 @@ export function HomeScreen() {
                 <button
                   type="button"
                   onClick={() => shift(1)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center text-[#c5cdd3]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center text-[#9adfd0]"
                   aria-label="次の立体"
                 >
                   <ChevronRight className="h-8 w-8" />
                 </button>
               </div>
-              <p className="mt-2 text-[15px] font-medium text-[#6b7580]">
+              <p className="mt-2 text-[15px] font-semibold text-[#1a4a44]">
                 {current.title}
               </p>
               <div className="mt-3 flex gap-1.5">
@@ -107,7 +107,7 @@ export function HomeScreen() {
                     type="button"
                     onClick={() => setIndex(i)}
                     className={`h-1.5 rounded-full transition-all ${
-                      i === index ? "w-4 bg-[#7ed9c3]" : "w-1.5 bg-[#d5dee2]"
+                      i === index ? "w-4 bg-[#2ef0c8]" : "w-1.5 bg-[#c5e8de]"
                     }`}
                     aria-label={s.title}
                   />
@@ -120,7 +120,7 @@ export function HomeScreen() {
         <button
           type="button"
           onClick={openScanner}
-          className="mt-6 flex items-center justify-center gap-3 rounded-[22px] bg-white py-4 text-[16px] font-semibold text-[#2f8f86] shadow-[0_10px_28px_rgba(80,120,130,0.12)]"
+          className="mt-6 flex items-center justify-center gap-3 rounded-[22px] bg-white py-4 text-[16px] font-bold text-[#00a894] shadow-[0_10px_28px_rgba(0,168,148,0.18)]"
         >
           <ScanLine className="h-5 w-5" />
           立体をスキャンする
